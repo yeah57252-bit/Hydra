@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 30 20% 96%;
+    --foreground: 25 30% 15%;
+
+    --card: 35 25% 93%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 35 25% 93%;
+    --popover-foreground: 25 30% 15%;
+
+    --primary: 25 55% 35%;
+    --primary-foreground: 35 30% 95%;
+
+    --secondary: 35 30% 80%;
+    --secondary-foreground: 25 30% 20%;
+
+    --muted: 30 15% 88%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 15 60% 45%;
+    --accent-foreground: 35 30% 95%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 82%;
+    --input: 30 20% 82%;
+    --ring: 25 55% 35%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 30 25% 18%;
+    --sidebar-foreground: 35 20% 90%;
+    --sidebar-primary: 25 55% 45%;
+    --sidebar-primary-foreground: 35 30% 95%;
+    --sidebar-accent: 30 30% 25%;
+    --sidebar-accent-foreground: 35 20% 90%;
+    --sidebar-border: 30 20% 25%;
+    --sidebar-ring: 25 55% 45%;
+
+    --success: 140 40% 40%;
+    --success-foreground: 140 30% 95%;
+
+    --voice: 200 50% 45%;
+    --voice-foreground: 200 30% 95%;
+
+    --sms: 280 40% 45%;
+    --sms-foreground: 280 30% 95%;
+  }
+
+  .dark {
+    --background: 25 25% 10%;
+    --foreground: 35 20% 90%;
+
+    --card: 25 25% 14%;
+    --card-foreground: 35 20% 90%;
+
+    --popover: 25 25% 14%;
+    --popover-foreground: 35 20% 90%;
+
+    --primary: 25 55% 50%;
+    --primary-foreground: 25 30% 10%;
+
+    --secondary: 30 25% 22%;
+    --secondary-foreground: 35 20% 90%;
+
+    --muted: 25 20% 20%;
+    --muted-foreground: 30 15% 60%;
+
+    --accent: 15 60% 55%;
+    --accent-foreground: 25 30% 10%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 20% 22%;
+    --input: 25 20% 22%;
+    --ring: 25 55% 50%;
+
+    --sidebar-background: 25 30% 8%;
+    --sidebar-foreground: 35 20% 90%;
+    --sidebar-primary: 25 55% 55%;
+    --sidebar-primary-foreground: 25 30% 10%;
+    --sidebar-accent: 25 25% 15%;
+    --sidebar-accent-foreground: 35 20% 90%;
+    --sidebar-border: 25 20% 18%;
+    --sidebar-ring: 25 55% 55%;
+
+    --success: 140 40% 45%;
+    --success-foreground: 140 30% 10%;
+
+    --voice: 200 50% 55%;
+    --voice-foreground: 200 30% 10%;
+
+    --sms: 280 40% 55%;
+    --sms-foreground: 280 30% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .texture-paper {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-blend-mode: overlay;
+  }
+}
+
+/* Hide Lovable badge */
+a[href*="lovable.dev"],
+a[href*="lovable.app"],
+iframe[src*="lovable"],
+div[style*="Edit with Lovable"],
+div[style*="lovable"],
+[data-lovable],
+[class*="lovable"],
+.lovable-badge,
+#lovable-badge,
+div[id*="lovable"],
+button[aria-label*="Edit"],
+a[title*="Lovable"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  z-index: -9999 !important;
+}
